@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setting - Pomodoro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main class="panel">
+    <h3 class="title">Setting</h3>
+
+    <div class="field">
+      <label class="field-label" for="duration-input">타이머 시간</label>
+      <div class="field-row">
+        <input
+          type="number"
+          class="duration-input"
+          id="duration-input"
+          name="duration"
+          min="1"
+          max="60"
+          step="1"
+          value="25"
+          inputmode="numeric"
+          aria-describedby="duration-hint"
+        >
+        <span class="unit" aria-hidden="true">분</span>
+      </div>
+      <p class="hint" id="duration-hint">1분부터 60분까지 설정할 수 있어요.</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn" id="save-btn">저장</button>
+      <a class="btn" id="back-btn" href="index.html">메인으로 돌아가기</a>
+    </div>
+  </main>
+
+  <script src="settings.js"></script>
+</body>
+</html>

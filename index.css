@@ -1,0 +1,188 @@
+:root {
+  --field: #e9f0dc;      /* 연한 잎사귀색 배경 */
+  --ink: #17301f;        /* 짙은 줄기색 글자 */
+  --tomato: #e03a1e;     /* 토마토 */
+  --tomato-deep: #b3260f;
+  --leaf: #2f7a3d;       /* 꼭지 */
+  --flesh: #fff4e6;      /* 토마토 위 숫자 */
+
+  --font-display: "Bricolage Grotesque", "Pretendard", "Malgun Gothic", sans-serif;
+  --font-body: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+
+  --tomato-size: clamp(240px, 62vmin, 440px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* 상단: 제목 + 설정 */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(16px, 4vw, 40px);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* 가운데: 타이머 + 조작 버튼 */
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 6vmin, 48px);
+  padding: 24px 16px 56px;
+}
+
+.tomato {
+  position: relative;
+  width: var(--tomato-size);
+  height: calc(var(--tomato-size) * 0.94);
+  display: grid;
+  place-items: center;
+  border-radius: 50% 50% 48% 48% / 54% 54% 46% 46%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.28), transparent 34%),
+    radial-gradient(circle at 50% 40%, var(--tomato), var(--tomato-deep) 115%);
+  box-shadow: 0 18px 0 -6px rgba(23, 48, 31, 0.12);
+}
+
+/* 시간이 다 되면 알람 시계처럼 흔들린다 */
+.tomato.is-done {
+  transform-origin: 50% 90%;
+  animation: tomato-ring 1.2s ease-in-out infinite;
+}
+
+@keyframes tomato-ring {
+  0%, 50%, 100% { transform: rotate(0) translateY(0); }
+  5%  { transform: rotate(-9deg) translateY(-6px); }
+  10% { transform: rotate(8deg) translateY(-8px); }
+  15% { transform: rotate(-7deg) translateY(-6px); }
+  20% { transform: rotate(6deg) translateY(-4px); }
+  25% { transform: rotate(-4deg) translateY(-2px); }
+  30% { transform: rotate(3deg) translateY(0); }
+  35% { transform: rotate(-2deg); }
+  40% { transform: rotate(1deg); }
+}
+
+/* 꼭지 */
+.calyx {
+  position: absolute;
+  top: calc(var(--tomato-size) * -0.07);
+  left: 50%;
+  width: calc(var(--tomato-size) * 0.34);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: var(--leaf);
+  clip-path: polygon(
+    50% 0%, 58% 34%, 92% 22%, 68% 48%, 100% 66%,
+    64% 62%, 50% 100%, 36% 62%, 0% 66%, 32% 48%,
+    8% 22%, 42% 34%
+  );
+}
+
+.time {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(var(--tomato-size) * 0.3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--flesh);
+  padding-top: calc(var(--tomato-size) * 0.06);
+}
+
+/* 버튼 */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn {
+  min-width: 96px;
+  padding: 14px 24px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  background: rgba(23, 48, 31, 0.1);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--tomato);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--field);
+}
+
+.btn-primary:hover {
+  background: var(--leaf);
+  border-color: var(--leaf);
+}
+
+.btn-settings {
+  min-width: 0;
+  padding: 10px 18px;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 380px) {
+  .controls {
+    gap: 8px;
+  }
+
+  .btn {
+    min-width: 0;
+    padding: 12px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .tomato.is-done {
+    animation: none;
+  }
+}

@@ -115,6 +115,18 @@ body {
   padding-top: calc(var(--tomato-size) * 0.06);
 }
 
+/* 현재 시각: 토마토 크기에 비례해 타이머 숫자의 약 1/4 크기로 */
+.clock {
+  margin-top: calc(var(--tomato-size) * -0.04);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: calc(var(--tomato-size) * 0.075);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  opacity: 0.75;
+}
+
 /* 버튼 */
 .controls {
   display: flex;

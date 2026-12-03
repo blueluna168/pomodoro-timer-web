@@ -76,4 +76,22 @@ window.addEventListener("storage", (event) => {
   resetTimer();
 });
 
+// 현재 시각(12시간제, 예: 오후 2:05:32)을 타이머 아래에 표시한다
+const clock = document.getElementById("clock");
+
+function renderClock() {
+  const now = new Date();
+  const hours = now.getHours();
+  const period = hours < 12 ? "오전" : "오후";
+  const h = hours % 12 || 12; // 0시 → 12, 13시 → 1
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const ss = String(now.getSeconds()).padStart(2, "0");
+  clock.textContent = `${period} ${h}:${mm}:${ss}`;
+  clock.dateTime = now.toISOString();
+
+  // 다음 초가 바뀌는 순간에 맞춰 갱신해 표시가 밀리지 않게 한다
+  setTimeout(renderClock, 1000 - now.getMilliseconds());
+}
+
 render();
+renderClock();
